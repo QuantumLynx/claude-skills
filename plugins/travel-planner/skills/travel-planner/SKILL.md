@@ -35,12 +35,24 @@ Proceed directly to Step 1 → Step 3 with available info.
 When the user provides minimal or no trip details (e.g., just "plan a trip" or "help me plan vacation"), ask focused questions one at a time. Do NOT dump a wall of questions — ask the most important one first, then follow up based on answers.
 
 **Question sequence (ask one or two at a time, adapt based on answers):**
+
+**For English speakers:**
 1. "Where do you want to go?" (or "Any destinations in mind?")
 2. "When and for how long?"
 3. "How many travelers? Ages of children if any?"
 4. "What's your budget range — budget, mid-range, or flexible?"
 5. "What are your must-see/must-do priorities?"
 6. "Where are you flying from?"
+
+**For Hebrew speakers (עברית):**
+1. "לאיפה אתם רוצים ללכת?" (Where do you want to go?)
+2. "מתי וכמה ימים?" (When and for how long?)
+3. "כמה אנשים? גילאי הילדים?" (How many travelers? Children's ages?)
+4. "מה התקציב? תקציב נמוך, בינוני, או יוקרה?" (Budget level?)
+5. "מה עיקרי התוכנית שלכם?" (Must-see/must-do priorities?)
+6. "מאיפה אתם טסים?" (Where are you flying from?)
+
+Apply the same sequence logic regardless of language — ask in the user's language.
 
 Stop asking once you have enough to build a plan. Don't ask about things you can research yourself (weather, cultural tips, visa requirements).
 
@@ -55,6 +67,19 @@ The user can also explicitly request a language: "plan in Russian", "make it in 
 - Keep airline names, hotel names, and website URLs in English/original
 - Currency amounts: keep the same format (NIS/EUR) regardless of language
 - Google Maps links work in any language — keep them as-is
+
+**Hebrew-specific formatting:**
+- Use RTL text direction for all Hebrew content
+- Format numbers with Hebrew locale (e.g., 1,234.50 with RTL awareness)
+- Use Hebrew date format: יום ב׳, 20 באפריל (day, date in month name)
+- For currency: Display as "₪ 5,000" or "5,000 ₪" (both work with RTL)
+- Israeli travel resources: Lametayel.co.il, FlyTalk.co.il, Tapuz, Israeli travel forums
+- Israeli cultural notes: Consider Shabbat dates (Friday sunset - Saturday sunset), Israeli holidays, Jewish dietary laws (Kashrut)
+- Hebrew translations of standard terms:
+  - Budget Tier: תקציב נמוך / בינוני / יוקרה
+  - All-Inclusive: הכל כלול
+  - Sea Access: גישה לים
+  - Pre-Trip: הכנות לטיול
 
 ## Workflow
 
@@ -177,6 +202,37 @@ trip = {
     "accommodation": {
         "type": "boutique hotel",
         "location": "Gothic Quarter"
+    }
+}
+
+trip_id = add_trip(trip, status="current")
+```
+
+**Hebrew Example (Single Destination - Greece for Israeli family):**
+
+```python
+from travel_db import add_trip
+
+trip = {
+    "destination": {
+        "city": "אתונה",  # Athens
+        "country": "יוון",  # Greece
+        "region": "אתיקה"  # Attica
+    },
+    "departure_date": "2026-08-01",
+    "return_date": "2026-08-08",
+    "duration_days": 7,
+    "budget": {
+        "total": 20000,
+        "currency": "NIS"
+    },
+    "purpose": "חופשה משפחתית",  # family vacation
+    "travelers": 4,
+    "climate": "חם ים תיכוני",  # warm Mediterranean
+    "activities": ["אתרים היסטוריים", "חוף ים", "אוכל", "תרבות"],
+    "accommodation": {
+        "type": "מלון הכל כלול עם גישה לים",  # all-inclusive hotel with sea access
+        "location": "טיפוס"  # Tipsos area
     }
 }
 
@@ -575,3 +631,46 @@ Exports a generated plan markdown file to a formatted Excel (.xlsx) file that ca
 
 ### references/report_template.md
 Full markdown template for the Smart Route Optimizer report format with route comparison, per-route sections, budget tiers, and booking tips.
+
+## Hebrew & Israeli Localization
+
+**Hebrew-specific data sources:**
+- **Israeli Travel Forums**: Lametayel.co.il, FlyTalk.co.il, Tapuz (for Israeli traveler reviews and recommendations)
+- **Hebrew Search Queries**: Adapt all forum searches to Hebrew:
+  - `site:lametayel.co.il "יוון" מלון`
+  - `site:flytalk.co.il "אתונה" מלון מומלץ`
+- **Shabbat & Holidays**: When generating itineraries for any date range, note Jewish holidays and Shabbat dates (Friday sunset - Saturday sunset)
+  - Example: August 2026 may overlap with Jewish High Holidays — restaurants may have limited hours, some businesses closed
+  - Always include Shabbat considerations in itinerary planning
+- **Hebrew Currency Display**: Always show ₪ (sheqel) or NIS; format as "₪ 5,000" or "5,000 ₪"
+- **Hebrew Date Format**: Use "יום [name], [date] ב[month]" (e.g., "יום ראשון, 1 באוגוסט")
+- **Israeli Dietary Laws**: When researching restaurants, note Kashrut (כשרות) status and vegetarian options
+- **Family Travel Notes**: Israeli families often travel in August (summer break) — book accommodations early, expect higher prices
+
+**Hebrew CLI Example:**
+```bash
+# View trip in Hebrew context
+python3 scripts/travel_db.py get_trips current
+
+# Export plan with Hebrew locale (if supported)
+python3 scripts/plan_generator.py --trip-id <id> --output plan_he.md --locale he_IL
+```
+
+**Hebrew Terminology Reference:**
+| English | Hebrew |
+|---------|--------|
+| All-Inclusive | הכל כלול |
+| Sea Access | גישה לים |
+| Budget Hotels | בתי מלון בתקציב נמוך |
+| Mid-Range Hotels | בתי מלון בינוניים |
+| Luxury Hotels | בתי מלון יוקרתיים |
+| Flight | טיסה |
+| Car Rental | השכרת רכב |
+| Hotel | מלון |
+| Restaurant | מסעדה |
+| Beach | חוף |
+| Island | אי |
+| Historical Site | אתר היסטורי |
+| Museum | מוזיאון |
+| Family Vacation | חופשה משפחתית |
+| Pre-Trip Preparation | הכנות לטיול |
